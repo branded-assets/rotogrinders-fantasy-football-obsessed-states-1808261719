@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotoGrinders | Most Fantasy Football Obsessed States 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rg-blue: #1a56db;
+  --rg-blue-bright: #3b82f6;
+  --rg-blue-dark: #123a99;
+  --rg-blue-soft: rgba(26,86,219,.10);
+  --rg-orange: #ff6a1a;
+  --paper: #f4f6f9;
+  --panel: #ffffff;
+  --header-navy: #12233f;
+  --line: #e2e7ee;
+  --ink: #1b2537;
+  --muted: #64748b;
+  --display: "Barlow Condensed", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --tight: cubic-bezier(.2,.72,.2,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); line-height: 1.6;
+}
+.page { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+
+.hero {
+  position: relative; overflow: hidden; padding: 56px 0 40px; text-align: left;
+  border-bottom: 1px solid var(--line); background: var(--header-navy); margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 85% 10%, rgba(59,130,246,.25), transparent 45%);
+  pointer-events: none;
+}
+.brand-row { position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 6px; background: linear-gradient(135deg, var(--rg-blue-bright), var(--rg-blue-dark));
+  display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 16px; color: #fff;
+}
+.brand-name { font-family: var(--display); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; color: #fff; }
+.brand-name span { color: var(--rg-blue-bright); }
+
+.eyebrow { position: relative; font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rg-orange); margin-bottom: 14px; }
+h1 { position: relative; margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: .98; font-size: clamp(34px, 5.4vw, 58px); color: #fff; }
+h1 .accent { color: var(--rg-blue-bright); }
+.dek { position: relative; max-width: 640px; margin: 18px 0 0; color: rgba(255,255,255,.72); font-size: clamp(15px, 1.4vw, 17px); }
+
+.stat-strip { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; margin-top: 32px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; overflow: hidden; }
+.stat-cell { background: rgba(255,255,255,.06); padding: 16px; }
+.stat-cell strong { display: block; font-family: var(--display); font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; color: var(--rg-blue-bright); }
+.stat-cell span { display: block; margin-top: 4px; font-family: var(--display); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 18px; }
+.search-wrap { position: relative; flex: 1 1 260px; }
+.search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--muted); }
+#state-search {
+  width: 100%; padding: 12px 14px 12px 38px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink); font-family: var(--serif); font-size: 15px; outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+#state-search::placeholder { color: var(--muted); }
+#state-search:focus { border-color: var(--rg-blue); box-shadow: 0 0 0 3px var(--rg-blue-soft); }
+.filter-chip {
+  appearance: none; padding: 11px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--muted); font-family: var(--display); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer; transition: all .18s ease;
+}
+.filter-chip:hover { border-color: var(--rg-blue); color: var(--ink); }
+.filter-chip.is-active { background: var(--rg-blue); border-color: var(--rg-blue); color: #fff; }
+
+.table-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 20px 50px rgba(18,35,63,.10); }
+.table-head-row {
+  display: grid; grid-template-columns: 52px minmax(0,1.6fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);
+  gap: 10px; padding: 14px 18px; background: var(--header-navy); border-bottom: 1px solid var(--line);
+}
+.th-cell {
+  font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.66); cursor: pointer; display: flex; align-items: center; gap: 5px; user-select: none;
+  transition: color .15s ease;
+}
+.th-cell:hover { color: #fff; }
+.th-cell .arrow { font-size: 10px; opacity: 0; transition: opacity .15s ease; }
+.th-cell.is-active { color: #fff; }
+.th-cell.is-active .arrow { opacity: 1; color: var(--rg-blue-bright); }
+.th-cell.num { justify-content: flex-end; text-align: right; }
+
+#state-rows { max-height: 620px; overflow-y: auto; }
+#state-rows::-webkit-scrollbar { width: 8px; }
+#state-rows::-webkit-scrollbar-track { background: var(--paper); }
+#state-rows::-webkit-scrollbar-thumb { background: var(--rg-blue); border-radius: 4px; }
+
+.state-row {
+  display: grid; grid-template-columns: 52px minmax(0,1.6fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);
+  gap: 10px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line);
+  cursor: default; transition: background .15s ease;
+  opacity: 0; transform: translateY(6px); animation: rowIn .4s var(--tight) forwards;
+}
+.state-row:hover { background: var(--rg-blue-soft); }
+.state-row:last-child { border-bottom: none; }
+.state-row.is-top3 { background: linear-gradient(90deg, rgba(26,86,219,.07), transparent 65%); }
+
+@keyframes rowIn { to { opacity: 1; transform: none; } }
+
+.rank-badge {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+  font-family: var(--display); font-weight: 800; font-size: 13px; background: var(--paper); color: var(--muted);
+}
+.state-row.is-top3 .rank-badge { background: var(--rg-blue); color: #fff; }
+
+.state-name { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); }
+
+.rate-cell { display: flex; align-items: center; gap: 10px; }
+.rate-value { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--rg-blue-dark); min-width: 58px; text-align: right; }
+.rate-track { flex: 1; height: 8px; border-radius: 4px; background: var(--paper); overflow: hidden; }
+.rate-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--rg-blue-dark), var(--rg-blue-bright)); transition: width 1s var(--tight); }
+
+.num-cell { font-family: var(--display); font-size: 14px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+.empty-state { padding: 40px 20px; text-align: center; color: var(--muted); font-family: var(--display); }
+
+.footer-note {
+  margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--muted); font-size: 13px; line-height: 1.6;
+}
+.footer-note strong { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .table-head-row, .state-row { grid-template-columns: 40px minmax(0,1.3fr) minmax(0,1.4fr) 0 0; }
+  .th-cell:nth-child(4), .th-cell:nth-child(5), .num-cell { display: none; }
+  .rate-value { min-width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .state-row { animation: none; opacity: 1; transform: none; }
+  .rate-fill { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="brand-mark">RG</div>
+      <div class="brand-name">ROTO<span>GRINDERS</span></div>
+    </div>
+    <p class="eyebrow">Fantasy Football &middot; 2026 Search Data</p>
+    <h1>The Most Fantasy Football <span class="accent">Obsessed States</span> in America</h1>
+    <p class="dek">RotoGrinders analyzed Google search volume across all 50 states and Washington, D.C. for eight fantasy football-related terms, then measured searches per 100,000 residents to find where obsession runs deepest.</p>
+    <div class="stat-strip">
+      <div class="stat-cell"><strong>929.9</strong><span>D.C. Searches per 100k</span></div>
+      <div class="stat-cell"><strong>661.9</strong><span>Minnesota, Top Actual State</span></div>
+      <div class="stat-cell"><strong>370.7</strong><span>National Average Rate</span></div>
+      <div class="stat-cell"><strong>51</strong><span>States &amp; D.C. Ranked</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="state-search" placeholder="Search for a state..." autocomplete="off">
+    </div>
+    <button class="filter-chip is-active" type="button" data-filter="all">All Regions</button>
+    <button class="filter-chip" type="button" data-filter="top10">Top 10</button>
+    <button class="filter-chip" type="button" data-filter="bottom10">Bottom 10</button>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head-row">
+      <div class="th-cell num is-active" data-key="rank">Rank <span class="arrow">&#9650;</span></div>
+      <div class="th-cell" data-key="state">State <span class="arrow">&#9650;</span></div>
+      <div class="th-cell num" data-key="rate">Searches / 100k <span class="arrow">&#9650;</span></div>
+      <div class="th-cell num" data-key="population">Population <span class="arrow">&#9650;</span></div>
+      <div class="th-cell num" data-key="totalSearches">Total Searches <span class="arrow">&#9650;</span></div>
+    </div>
+    <div id="state-rows"></div>
+  </div>
+
+  <p class="footer-note"><strong>Methodology:</strong> RotoGrinders used Google Keyword Planner to pull search volume for eight fantasy football-related terms in every U.S. state and Washington, D.C. Totals were divided by each state's 2025 estimated population and expressed as a rate per 100,000 residents for fair comparison, then ranked from most to least obsessed.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const DATA = [
+    {rank:1,state:"District of Columbia",rate:929.87,population:693645,totalSearches:6450},
+    {rank:2,state:"Minnesota",rate:661.88,population:5830405,totalSearches:38590},
+    {rank:3,state:"Wisconsin",rate:517.01,population:5972787,totalSearches:30880},
+    {rank:4,state:"Massachusetts",rate:510.48,population:7154084,totalSearches:36520},
+    {rank:5,state:"Pennsylvania",rate:503.08,population:13059432,totalSearches:65700},
+    {rank:6,state:"Colorado",rate:501.62,population:6012561,totalSearches:30160},
+    {rank:7,state:"Illinois",rate:490.60,population:12719141,totalSearches:62400},
+    {rank:8,state:"Connecticut",rate:473.91,population:3688496,totalSearches:17480},
+    {rank:9,state:"New Jersey",rate:467.31,population:9548215,totalSearches:44620},
+    {rank:10,state:"New York",rate:454.44,population:20002427,totalSearches:90900},
+    {rank:11,state:"Iowa",rate:452.08,population:3238387,totalSearches:14640},
+    {rank:12,state:"North Dakota",rate:445.36,population:799358,totalSearches:3560},
+    {rank:13,state:"Rhode Island",rate:439.65,population:1114521,totalSearches:4900},
+    {rank:14,state:"California",rate:419.00,population:39355309,totalSearches:164900},
+    {rank:15,state:"Hawaii",rate:418.75,population:1432820,totalSearches:6000},
+    {rank:16,state:"New Hampshire",rate:418.27,population:1415342,totalSearches:5920},
+    {rank:17,state:"Virginia",rate:409.23,population:8880107,totalSearches:36340},
+    {rank:18,state:"Washington",rate:396.32,population:8001020,totalSearches:31710},
+    {rank:19,state:"Maryland",rate:395.51,population:6265347,totalSearches:24780},
+    {rank:20,state:"Nebraska",rate:389.99,population:2018006,totalSearches:7870},
+    {rank:21,state:"Michigan",rate:389.22,population:10127884,totalSearches:39420},
+    {rank:22,state:"Missouri",rate:388.00,population:6270541,totalSearches:24330},
+    {rank:23,state:"Ohio",rate:383.34,population:11900510,totalSearches:45620},
+    {rank:24,state:"Delaware",rate:374.55,population:1059952,totalSearches:3970},
+    {rank:25,state:"South Dakota",rate:353.98,population:935094,totalSearches:3310},
+    {rank:26,state:"Kansas",rate:352.01,population:2977220,totalSearches:10480},
+    {rank:27,state:"Maine",rate:349.85,population:1414874,totalSearches:4950},
+    {rank:28,state:"Arizona",rate:348.25,population:7623818,totalSearches:26550},
+    {rank:29,state:"Nevada",rate:345.50,population:3282188,totalSearches:11340},
+    {rank:30,state:"Vermont",rate:336.61,population:644663,totalSearches:2170},
+    {rank:31,state:"Texas",rate:330.18,population:31709821,totalSearches:104700},
+    {rank:32,state:"Oregon",rate:329.70,population:4273586,totalSearches:14090},
+    {rank:33,state:"Indiana",rate:327.53,population:6973333,totalSearches:22840},
+    {rank:34,state:"North Carolina",rate:320.24,population:11197968,totalSearches:35860},
+    {rank:35,state:"Utah",rate:319.31,population:3538904,totalSearches:11300},
+    {rank:36,state:"Florida",rate:314.12,population:23462518,totalSearches:73700},
+    {rank:37,state:"Wyoming",rate:295.54,population:588753,totalSearches:1740},
+    {rank:38,state:"Georgia",rate:291.08,population:11302748,totalSearches:32900},
+    {rank:39,state:"Montana",rate:284.79,population:1144694,totalSearches:3260},
+    {rank:40,state:"Idaho",rate:272.45,population:2029733,totalSearches:5530},
+    {rank:41,state:"South Carolina",rate:270.54,population:5570274,totalSearches:15070},
+    {rank:42,state:"Kentucky",rate:263.95,population:4606864,totalSearches:12160},
+    {rank:43,state:"Tennessee",rate:262.47,population:7315076,totalSearches:19200},
+    {rank:44,state:"Louisiana",rate:255.29,population:4618189,totalSearches:11790},
+    {rank:45,state:"West Virginia",rate:229.88,population:1766147,totalSearches:4060},
+    {rank:46,state:"Oklahoma",rate:228.22,population:4123288,totalSearches:9410},
+    {rank:47,state:"Alaska",rate:219.73,population:737270,totalSearches:1620},
+    {rank:48,state:"New Mexico",rate:207.95,population:2125498,totalSearches:4420},
+    {rank:49,state:"Alabama",rate:199.69,population:5193088,totalSearches:10370},
+    {rank:50,state:"Arkansas",rate:198.73,population:3114791,totalSearches:6190},
+    {rank:51,state:"Mississippi",rate:167.90,population:2954160,totalSearches:4960}
+  ];
+
+  const numberFmt = new Intl.NumberFormat("en-US");
+  const maxRate = Math.max(...DATA.map(d => d.rate));
+  const rowsEl = document.getElementById("state-rows");
+  const searchEl = document.getElementById("state-search");
+  const filterButtons = document.querySelectorAll(".filter-chip");
+  const headerCells = document.querySelectorAll(".th-cell[data-key]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let sortKey = "rank";
+  let sortDir = 1;
+  let activeFilter = "all";
+
+  function escapeHtml(v) {
+    return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function getRows() {
+    let rows = DATA.slice();
+    if (activeFilter === "top10") rows = rows.filter(r => r.rank <= 10);
+    if (activeFilter === "bottom10") rows = rows.filter(r => r.rank > 41);
+    const q = searchEl.value.trim().toLowerCase();
+    if (q) rows = rows.filter(r => r.state.toLowerCase().includes(q));
+    rows.sort((a,b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+      return (av - bv) * sortDir;
+    });
+    return rows;
+  }
+
+  function render() {
+    const rows = getRows();
+    if (!rows.length) {
+      rowsEl.innerHTML = '<div class="empty-state">No states match your search.</div>';
+      return;
+    }
+    rowsEl.innerHTML = rows.map((r, i) => `
+      <div class="state-row ${r.rank <= 3 ? "is-top3" : ""}" style="animation-delay:${reducedMotion ? 0 : Math.min(i,20) * 22}ms">
+        <div class="rank-badge">${r.rank}</div>
+        <div class="state-name">${escapeHtml(r.state)}</div>
+        <div class="rate-cell">
+          <div class="rate-track"><span class="rate-fill" data-width="${(r.rate / maxRate * 100).toFixed(1)}"></span></div>
+          <div class="rate-value">${r.rate.toFixed(1)}</div>
+        </div>
+        <div class="num-cell">${numberFmt.format(r.population)}</div>
+        <div class="num-cell">${numberFmt.format(r.totalSearches)}</div>
+      </div>
+    `).join("");
+    requestAnimationFrame(() => {
+      rowsEl.querySelectorAll(".rate-fill").forEach(el => { el.style.width = el.dataset.width + "%"; });
+    });
+  }
+
+  headerCells.forEach(cell => {
+    cell.addEventListener("click", () => {
+      const key = cell.dataset.key;
+      if (sortKey === key) sortDir *= -1;
+      else { sortKey = key; sortDir = key === "state" ? 1 : 1; }
+      headerCells.forEach(c => {
+        c.classList.remove("is-active");
+        c.querySelector(".arrow").textContent = "▲";
+      });
+      cell.classList.add("is-active");
+      cell.querySelector(".arrow").textContent = sortDir === 1 ? "▲" : "▼";
+      render();
+    });
+  });
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  searchEl.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
